@@ -50,31 +50,73 @@ These six illustrations use source images from the training split. CLVA, AIF and
 
 ## Experiments
 
+[Benchmark](#emotional-agreement-and-image-fidelity) · [Module ablations](#module-ablations) · [Grading field ablations](#grading-field-ablations) · [User study](#human-preferences)
+
 ### Emotional agreement and image fidelity
 
-VibeGrading reduced the divergence between the predicted and target emotion distributions (EmoKL) by **27.45%** relative to CLIPtone, the strongest baseline on this metric. Among all nine methods, VibeGrading achieved the highest SSIM and lowest LPIPS. AIF had a slightly lower color difference (ΔE₀₀ of 9.6377 versus 9.6548).
+VibeGrading ranked first on **7 of 9 metrics**, including all three measures of emotional agreement. Compared with CLIPtone, the strongest baseline on EmoKL and EmoJS, it reduced these errors by **27.45%** and **16.58%**, respectively. AIF had the lowest color difference (ΔE₀₀), while FireRed received the highest LAION score.
 
-**Table I (excerpt).** We compare VibeGrading with the three baselines fine-tuned on paired EmoGrade examples. The paper reports a single run on **973 common test pairs**. Only the **274 aligned pairs** contribute to ΔE₀₀. Arrows indicate the preferred direction. Bold marks the best value among the four methods shown.
+**Table I. Comparison with eight baselines on EmoGrade.** All methods were evaluated in a single run on **973 common test pairs**. ΔE₀₀ uses the **274 aligned pairs**. A dagger (†) marks baselines fine-tuned on paired EmoGrade examples. The other baselines use their released weights.
 
-| Metric | AIF | CLVA | CLIPtone | VibeGrading |
-| :--- | ---: | ---: | ---: | ---: |
-| EmoKL ↓ | 3.1333 | 4.0797 | 2.1996 | **1.5957** |
-| EmoJS ↓ | 0.2302 | 0.2847 | 0.1840 | **0.1535** |
-| SG-adapt (×10³) ↓ | 0.3827 | 0.3992 | 0.4026 | **0.3204** |
-| ΔE₀₀ ↓ | **9.6377** | 10.4854 | 12.8919 | 9.6548 |
-| SSIM ↑ | 0.7222 | 0.6635 | 0.7219 | **0.7544** |
-| LPIPS ↓ | 0.2541 | 0.2699 | 0.1995 | **0.1594** |
-| DISTS ↓ | 0.2070 | 0.2158 | 0.1564 | **0.1371** |
-| GMSD ↓ | 0.1237 | 0.1440 | 0.1214 | **0.1154** |
-| LAION ↑ | 4.4082 | **5.0542** | 4.8738 | 4.9009 |
+| Method | EmoKL ↓ | EmoJS ↓ | SG-adapt ↓ | ΔE₀₀ ↓ | SSIM ↑ | LPIPS ↓ | DISTS ↓ | GMSD ↓ | LAION ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AIF† | 3.1333 | 0.2302 | *0.3827* | **9.6377** | *0.7222* | 0.2541 | 0.2070 | 0.1237 | 4.4082 |
+| AceTone | 2.3547 | 0.1985 | 0.4771 | 14.4083 | 0.6751 | 0.2407 | 0.1899 | 0.1455 | 4.7995 |
+| CLIPtone† | *2.1996* | *0.1840* | 0.4026 | 12.8919 | 0.7219 | *0.1995* | *0.1564* | *0.1214* | 4.8738 |
+| CLVA† | 4.0797 | 0.2847 | 0.3992 | 10.4854 | 0.6635 | 0.2699 | 0.2158 | 0.1440 | 5.0542 |
+| VeraRetouch | 2.3902 | 0.1987 | 0.4208 | 14.4305 | 0.7084 | 0.2171 | 0.1653 | 0.1296 | 4.8821 |
+| Qwen Edit | 7.1845 | 0.3319 | 0.6496 | 21.7945 | 0.3328 | 0.5285 | 0.3080 | 0.2640 | 5.1827 |
+| FLUX | 6.7697 | 0.3227 | 0.5994 | 20.7117 | 0.3984 | 0.4248 | 0.2720 | 0.2302 | *5.2051* |
+| FireRed | 7.3977 | 0.3263 | 0.5399 | 21.5584 | 0.3122 | 0.5240 | 0.2803 | 0.2648 | **5.3081** |
+| VibeGrading | **1.5957** | **0.1535** | **0.3204** | *9.6548* | **0.7544** | **0.1594** | **0.1371** | **0.1154** | 4.9009 |
 
-### How much does the plan matter?
+Arrows indicate the preferred direction. **Bold** marks the best score and *italics* the runner-up in Table I. Both Tables I and II report SG-adapt multiplied by 10³.
 
-In the three-seed ablation study (Table II), removing the grading plan raised mean EmoKL from **1.610** to **2.167**. Removing local exposure modulation raised mean LPIPS from **0.1598** to **0.1729**. Table I reports results from a single run.
+### Module ablations
+
+**Table II. Effect of removing each component.** Each value is the mean over three random seeds on the same pairs as Table I. Bold marks the best mean in the paper. The full model and the variant without scene routing round to the same GMSD at four decimal places.
+
+| Variant | EmoKL ↓ | EmoJS ↓ | SG-adapt ↓ | ΔE₀₀ ↓ | SSIM ↑ | LPIPS ↓ | DISTS ↓ | GMSD ↓ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | **1.610** | **0.1551** | **0.3194** | **9.641** | 0.7539 | **0.1598** | **0.1373** | **0.1155** |
+| w/o plan condition | 2.167 | 0.1812 | 0.3483 | 12.432 | 0.7333 | 0.1857 | 0.1496 | 0.1204 |
+| w/o scene routing | 1.623 | 0.1557 | 0.3204 | 9.700 | 0.7532 | 0.1603 | 0.1375 | 0.1155 |
+| w/o CTR | 1.764 | 0.1641 | 0.3323 | 9.668 | **0.7600** | 0.1648 | 0.1406 | 0.1164 |
+| w/o CEM | 1.727 | 0.1605 | 0.3520 | 10.085 | 0.7433 | 0.1729 | 0.1447 | 0.1209 |
+
+Removing the grading plan raised EmoKL from 1.610 to 2.167. Removing Color Transform Routing (CTR) increased SSIM to 0.7600 but also raised EmoKL to 1.764. Removing Chromatic Exposure Modulation (CEM) raised LPIPS from 0.1598 to 0.1729.
+
+### Grading field ablations
+
+**Table III. Effect of removing fields from the seven-field plan.** Each percentage measures the increase in the diagnostic objective relative to the complete plan. A larger increase indicates a greater loss in performance. The study removes brightness, contrast and chroma together as tone attributes.
+
+| Variant | Removed field(s) | Change in objective |
+| :--- | :--- | ---: |
+| w/o Emotion | Emotion group (z<sub>e</sub>) | +2.62% |
+| w/o Direction | Grading direction (z<sub>d</sub>) | +4.35% |
+| w/o Strength | Strength (s) | **+12.35%** |
+| w/o Tone Attributes | Brightness, contrast and chroma (z<sub>b</sub>, z<sub>c</sub>, z<sub>h</sub>) | +11.17% |
+| w/o Spatial prior | Spatial pattern (z<sub>p</sub>) | +1.46% |
+
+Removing strength had the largest effect (+12.35%). The spatial prior describes the pattern of the requested adjustment. The scene routing ablation in Table II removes the image cues that guide where the renderer applies those adjustments.
 
 ### Human preferences
 
-In the user study (Table IV), 39 participants evaluated aesthetics, visual quality, emotional consistency and color quality. They could choose up to three methods per question. VibeGrading received **41.1% of 2,470 votes** and ranked first on each criterion.
+**Table IV. Vote shares across nine methods.** The 39 participants judged the results against the source photograph and the emotional request. Each participant could select one to three methods per question. The study collected **1,716 responses** (429 per criterion) and **2,470 votes**. All baselines used their officially released weights for this study.
+
+| Method | Overall | Aesthetics | Visual quality | Emotion consistency | Color quality |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| VibeGrading | **41.1%** | **41.0%** | **41.2%** | **40.9%** | **41.1%** |
+| Qwen Edit | 10.9% | 10.4% | 9.8% | 12.8% | 10.6% |
+| FLUX | 9.8% | 10.9% | 9.2% | 10.9% | 8.4% |
+| CLIPtone | 9.2% | 8.0% | 10.8% | 7.7% | 10.5% |
+| AceTone | 8.5% | 8.6% | 8.8% | 7.7% | 9.0% |
+| FireRed | 8.1% | 9.0% | 6.5% | 8.8% | 7.9% |
+| VeraRetouch | 7.4% | 7.7% | 8.3% | 5.8% | 7.7% |
+| AIF | 3.5% | 3.1% | 4.2% | 3.4% | 3.4% |
+| CLVA | 1.5% | 1.3% | 1.1% | 1.9% | 1.4% |
+
+VibeGrading received **41.1% of all votes** and ranked first on each criterion. The four criterion columns report vote shares within each category. The overall column pools votes across categories. Totals may differ slightly from 100% due to rounding.
 
 ## EmoGrade
 
