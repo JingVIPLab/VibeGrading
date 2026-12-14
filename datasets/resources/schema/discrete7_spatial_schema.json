@@ -1,0 +1,83 @@
+{
+  "schema_version": "vibegrading.emotion_input_discrete7_spatial.full.v1",
+  "model_input": [
+    "source_image",
+    "emotion_text"
+  ],
+  "ordered_output_dimensions": [
+    "emotion_group",
+    "grade_direction",
+    "strength",
+    "brightness",
+    "contrast",
+    "chroma",
+    "spatial"
+  ],
+  "field_contract": {
+    "emotion_group": {
+      "type": "single_special_token",
+      "enum": [
+        "<E01_CALM_POS>",
+        "<E02_WARM_POS>",
+        "<E03_ACTIVE_NEG>",
+        "<E04_INTROSPECTIVE_NEG>"
+      ]
+    },
+    "grade_direction": {
+      "type": "single_special_token",
+      "enum": [
+        "<S01_COOL_GREEN_CONTRAST>",
+        "<S02_BRIGHT_COOL_LOCAL>",
+        "<S03_BRIGHT_COOL_GLOBAL>",
+        "<S04_DARK_COOL_SOFT>",
+        "<S05_BRIGHT_SATURATED>",
+        "<S06_BRIGHT_WARM_MAGENTA>"
+      ]
+    },
+    "strength": {
+      "type": "single_special_token",
+      "enum": [
+        "<STRENGTH_WEAK>",
+        "<STRENGTH_MID>",
+        "<STRENGTH_STRONG>"
+      ]
+    },
+    "brightness": {
+      "type": "single_special_token",
+      "enum": [
+        "<BRIGHTNESS_DOWN>",
+        "<BRIGHTNESS_STABLE>",
+        "<BRIGHTNESS_UP>"
+      ]
+    },
+    "contrast": {
+      "type": "single_special_token",
+      "enum": [
+        "<CONTRAST_DOWN>",
+        "<CONTRAST_STABLE>",
+        "<CONTRAST_UP>"
+      ]
+    },
+    "chroma": {
+      "type": "single_special_token",
+      "enum": [
+        "<CHROMA_DOWN>",
+        "<CHROMA_STABLE>",
+        "<CHROMA_UP>"
+      ]
+    },
+    "spatial": {
+      "type": "single_special_token",
+      "enum": [
+        "<SPATIAL_GLOBAL>",
+        "<SPATIAL_CENTER>",
+        "<SPATIAL_UPPER>",
+        "<SPATIAL_LOWER>",
+        "<SPATIAL_PERIPHERY>",
+        "<SPATIAL_MIXED>"
+      ]
+    }
+  },
+  "scope": "metadata_only",
+  "spatial_policy_version": "balanced_a_v2"
+}

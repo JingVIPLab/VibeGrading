@@ -1,0 +1,5 @@
+openai>=2.53.0,<3
+filelock>=3.12,<4
+numpy>=1.26,<3
+Pillow>=10
+pydantic>=2,<3
